@@ -35,9 +35,6 @@ services:
   backend:
     build:
       context: ./backend
-    # Dockerfile chega na tarefa T-01-02; o perfil evita subir sem build.
-    profiles:
-      - app
     restart: unless-stopped
     environment:
       DATABASE_URL: ${DATABASE_URL}
