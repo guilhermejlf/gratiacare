@@ -14,3 +14,4 @@
 | Data | Evento |
 |---|---|
 | 2026-11-26 | Projeto inicializado; documentos de visão e requisitos v1.1 em `docs/` |
+| 2026-11-26 | Fase 1 planejada e aprovada; 7 tarefas (T-01-01 a T-01-07) criadas |
