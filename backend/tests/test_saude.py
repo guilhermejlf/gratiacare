@@ -37,3 +37,22 @@ def test_endpoint_saude_responde_status_e_banco(client):
     resposta = client.get("/api/saude/")
     assert resposta.status_code == 200
     assert resposta.json() == {"status": "disponivel", "banco": "conectado"}
+
+
+def test_saude_publica_retorna_apenas_status_simples(client):
+    resposta = client.get("/api/saude/", HTTP_AUTHORIZATION="Bearer token-sintetico-invalido")
+
+    assert resposta.status_code == 200
+    assert resposta["Content-Type"] == "application/json"
+    assert resposta.json() == {"status": "disponivel", "banco": "conectado"}
+    assert "WWW-Authenticate" not in resposta
+
+
+@pytest.mark.parametrize("metodo", ["post", "put", "patch", "delete"])
+def test_saude_rejeita_metodos_de_escrita(client, metodo):
+    resposta = getattr(client, metodo)("/api/saude/")
+
+    assert resposta.status_code == 405
+    assert "GET" in resposta["Allow"]
+    assert metodo.upper() not in resposta["Allow"]
+    assert set(resposta.json()) == {"detail"}
