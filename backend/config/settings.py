@@ -23,6 +23,8 @@ DEBUG = ambiente.bool("DJANGO_DEBUG")
 ALLOWED_HOSTS = ambiente.list("DJANGO_ALLOWED_HOSTS")
 DATABASES = {"default": ambiente.db("DATABASE_URL")}
 REDIS_URL = ambiente("REDIS_URL")
+CELERY_BROKER_URL = REDIS_URL
+CELERY_RESULT_BACKEND = REDIS_URL
 
 INSTALLED_APPS = [
     "django.contrib.admin",
