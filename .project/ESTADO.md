@@ -3,12 +3,11 @@
 - **Fase atual:** 1
 - **Branch base:** main
 - **Tarefa em execução:** nenhuma
-- **Progresso da fase:** T-01-01 a T-01-03 concluídas; T-01-04 concluída; T-01-05 a T-01-07 pendentes.
+- **Progresso da fase:** T-01-01 a T-01-05 concluídas; T-01-06 e T-01-07 pendentes.
 
 ## Bloqueios
 
-- Verificações de frontend do QA dependem de T-01-05/06; não dispensadas. A integração de T-01-04 depende de todos os comandos exigidos passarem.
-
+- Verificações de frontend do QA foram resolvidas em T-01-05: serviço frontend existe e todos os comandos do QA.md rodam verdes.
 - Provedores de WhatsApp e gateway de pagamento indefinidos — usar interfaces/mocks até decisão.
 - Compartilhamento do prontuário entre unidades: decisão pendente (afeta MOD-06, fora do roadmap atual).
 
@@ -18,3 +17,5 @@
 |---|---|
 | 2026-11-26 | Projeto inicializado; documentos de visão e requisitos v1.1 em `docs/` |
 | 2026-11-26 | Fase 1 planejada e aprovada; 7 tarefas (T-01-01 a T-01-07) criadas |
+| 2026-11-27 | T-01-04 concluída e mesclada: Celery/Redis no backend, worker no compose |
+| 2026-11-27 | T-01-05 concluída e mesclada: esqueleto do frontend Vue 3 com PrimeVue/Pinia/Vuelidate/Vitest |
