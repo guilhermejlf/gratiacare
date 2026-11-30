@@ -26,6 +26,11 @@ REDIS_URL = ambiente("REDIS_URL")
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
 
+# Origens permitidas para CORS, lista separada por vírgula na variável
+# CORS_ALLOWED_ORIGINS (ex.: http://localhost:5173). Vazio por padrão:
+# nenhuma origem externa é autorizada sem configuração explícita.
+CORS_ALLOWED_ORIGINS = ambiente.list("CORS_ALLOWED_ORIGINS", default=[])
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -34,12 +39,14 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "corsheaders",
     "apps.comum.apps.ComumConfig",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",

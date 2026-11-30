@@ -1,6 +1,6 @@
 <template>
   <main class="conteudo-inicial">
-    <h1>GratiaCare</h1>
+    <PaginaInicial />
     <p>Esqueleto do frontend em Vue 3.</p>
 
     <form class="formulario-inicial" @submit.prevent>
@@ -22,6 +22,7 @@ import useVuelidate from '@vuelidate/core'
 import { minLength, required } from '@vuelidate/validators'
 import Botao from 'primevue/button'
 import { computed, ref } from 'vue'
+import PaginaInicial from './modulos/inicio/PaginaInicial.vue'
 
 const nomeDemonstracao = ref('')
 const regras = computed(() => ({
