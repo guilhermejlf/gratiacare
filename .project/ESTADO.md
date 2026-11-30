@@ -3,7 +3,7 @@
 - **Fase atual:** 1
 - **Branch base:** main
 - **Tarefa em execução:** nenhuma
-- **Progresso da fase:** T-01-01 a T-01-06 concluídas; T-01-07 pendente.
+- **Progresso da fase:** T-01-01 a T-01-06 concluídas; T-01-07 pendente; T-01-08 (base do Design System) criada em 2026-11-30, pendente.
 
 ## Bloqueios
 
@@ -22,3 +22,4 @@
 | 2026-11-27 | T-01-04 concluída e mesclada: Celery/Redis no backend, worker no compose |
 | 2026-11-27 | T-01-05 concluída e mesclada: esqueleto do frontend Vue 3 com PrimeVue/Pinia/Vuelidate/Vitest |
 | 2026-11-30 | T-01-06 concluída e mesclada: tela inicial consome `/api/saude/`; CORS configurado no backend (decisão do usuário) |
+| 2026-11-30 | Design System v1.1 arquivado em `docs/design-system.md` (+ referência visual); convenções atualizadas; T-01-08 criada |

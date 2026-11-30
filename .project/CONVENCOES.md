@@ -35,6 +35,13 @@
 - Frontend: `*.spec.js` ao lado do componente ou em `frontend/tests/`.
 - Testes usam dados sintéticos; nunca dados pessoais reais (LGPD).
 
+## Design System (obrigatório)
+
+- `docs/design-system.md` (v1.1) é a fonte oficial de identidade visual: paleta, tipografia (Manrope/Inter), espaçamentos, componentes, estrutura de páginas, ícones (Lucide) e responsividade.
+- **Toda tela/componente de frontend deve seguir o Design System.** Cores somente via tokens centralizados (`styles/tokens.css`), nunca valores hexadecimais avulsos nos componentes.
+- Nenhum módulo cria componente visual paralelo quando já existe equivalente compartilhado (`src/components/`); novos componentes entram primeiro no Design System.
+- Estrutura de pastas do frontend segue a seção 10 do documento (`styles/`, `components/`, `layouts/`, `modulos/`).
+
 ## Observações
 
 - Integrações externas (WhatsApp, gateway de pagamento) atrás de interfaces em `apps/comum/integracoes/` com implementação simulada até definição de provedor.
