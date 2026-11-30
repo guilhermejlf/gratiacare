@@ -10,3 +10,6 @@ typing_extensions==4.16.0
 celery[redis]==5.5.3
 celery-types==0.26.0
 redis==5.2.1
+
+# CORS (frontend em outra origem consome a API)
+django-cors-headers==4.9.0
