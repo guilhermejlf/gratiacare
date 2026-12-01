@@ -37,20 +37,20 @@ const validacao = useVuelidate(regras, { nomeDemonstracao })
 <style scoped>
 .conteudo-inicial {
   display: grid;
-  gap: 1rem;
-  margin: 3rem auto;
+  gap: var(--gc-espacamento-lg);
+  margin: var(--gc-espacamento-3xl) auto;
   max-width: 32rem;
-  padding: 0 1rem;
+  padding: 0 var(--gc-espacamento-lg);
 }
 
 .formulario-inicial {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--gc-espacamento-md);
 }
 
 .formulario-inicial input {
-  border: 1px solid #94a3b8;
-  border-radius: 0.375rem;
-  padding: 0.625rem;
+  border: 1px solid var(--gc-borda);
+  border-radius: var(--gc-raio-campo);
+  padding: var(--gc-espacamento-sm) var(--gc-espacamento-md);
 }
 </style>
