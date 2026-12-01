@@ -1,5 +1,7 @@
 """Modelos do app de organizações contratantes."""
 
+import uuid
+
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -88,6 +90,12 @@ class ContatoOrganizacao(ModeloTenant):
         choices=Estado.choices,
         default=Estado.PENDENTE_VALIDACAO,
         verbose_name="estado",
+    )
+    token_convite = models.UUIDField(
+        default=uuid.uuid4,
+        unique=True,
+        editable=False,
+        verbose_name="token do convite",
     )
 
     class Meta:
