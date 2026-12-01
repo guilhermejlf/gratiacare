@@ -1,13 +1,13 @@
 # ESTADO
 
-- **Fase atual:** 1
+- **Fase atual:** 1 (concluída); próxima: Fase 2 (a planejar)
 - **Branch base:** main
 - **Tarefa em execução:** nenhuma
-- **Progresso da fase:** T-01-01 a T-01-06 e T-01-08 concluídas; T-01-07 pendente.
+- **Progresso da fase:** todas as tarefas da Fase 1 concluídas (T-01-01 a T-01-08).
 
 ## Bloqueios
 
-- O `.env` local do usuário não contém `CORS_ALLOWED_ORIGINS` — sem ela, recriações do backend perdem a autorização CORS e a tela mostra "API indisponível". Valor documentado no `.env.example` (`http://localhost:5173`); adicionar ao `.env` é ação do usuário.
+- `CORS_ALLOWED_ORIGINS=http://localhost:5173` adicionada ao `.env` local em 2026-12-01 (autorizado pelo usuário); em novos ambientes, copiar de `.env.example`.
 
 - Verificações de frontend do QA foram resolvidas em T-01-05: serviço frontend existe e todos os comandos do QA.md rodam verdes.
 - Provedores de WhatsApp e gateway de pagamento indefinidos — usar interfaces/mocks até decisão.
@@ -24,3 +24,5 @@
 | 2026-11-30 | T-01-06 concluída e mesclada: tela inicial consome `/api/saude/`; CORS configurado no backend (decisão do usuário) |
 | 2026-11-30 | Design System v1.1 arquivado em `docs/design-system.md` (+ referência visual); convenções atualizadas; T-01-08 criada |
 | 2026-12-01 | T-01-08 concluída e mesclada: tokens, tipografia Manrope/Inter, preset PrimeVue e estilos globais no frontend |
+| 2026-12-01 | T-01-07 concluída e mesclada: QA.md validado (todos os comandos verdes) + base de isolamento de tenant (`ModeloTenant`, contexto por `ContextVar`) |
+| 2026-12-01 | **Fase 1 concluída** — critérios de sucesso verificados; `CELERY_BROKER_URL` obsoleto removido do `.env.example` |

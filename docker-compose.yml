@@ -75,9 +75,6 @@ services:
   frontend:
     build:
       context: ./frontend
-    # Dockerfile chega na tarefa T-01-05; o perfil evita subir sem build.
-    profiles:
-      - app
     restart: unless-stopped
     environment:
       VITE_API_URL: ${VITE_API_URL}

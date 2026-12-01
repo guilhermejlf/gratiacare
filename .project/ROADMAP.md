@@ -2,7 +2,7 @@
 
 ## Fase 1 — Fundação técnica e esqueleto do produto
 
-- **Status:** em_andamento
+- **Status:** concluida
 - **Objetivo:** subir a base executável: projeto Django/DRF (monólito modular), projeto Vue 3 + PrimeVue + Pinia + Vuelidate, Docker Compose com PostgreSQL e Redis, Celery configurado, `.env.example`, comandos de QA funcionando, autenticação base e isolamento de tenant (contexto de organização) preparado.
 - **Critérios de sucesso:**
   - `docker compose up` sobe backend, frontend, PostgreSQL e Redis.
