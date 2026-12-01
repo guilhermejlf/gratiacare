@@ -31,10 +31,10 @@ onMounted(async () => {
 <style scoped>
 .pagina-inicial {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--gc-espacamento-sm);
 }
 
 .estado-api-erro {
-  color: #b91c1c;
+  color: var(--gc-erro);
 }
 </style>

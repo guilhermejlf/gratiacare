@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+
+  --gc-azul-institucional: #10264B;
+  --gc-teal-principal: #008C9A;
+  --gc-teal-claro: #43C3D1;
+  --gc-azul-secundario: #24466D;
+
+  --gc-fundo: #F3F7FA;
+  --gc-superficie: #FFFFFF;
+  --gc-borda: #DCE5ED;
+  --gc-texto-principal: #24364B;
+  --gc-texto-secundario: #64748B;
+  --gc-desabilitado: #A8B4C2;
+
+  --gc-sucesso: #16A36A;
+  --gc-atencao: #E9A23B;
+  --gc-erro: #D94B4B;
+  --gc-informacao: #2785C7;
+
+  --gc-espacamento-xs: 4px;
+  --gc-espacamento-sm: 8px;
+  --gc-espacamento-md: 12px;
+  --gc-espacamento-lg: 16px;
+  --gc-espacamento-xl: 24px;
+  --gc-espacamento-2xl: 32px;
+  --gc-espacamento-3xl: 48px;
+  --gc-espacamento-4xl: 64px;
+
+  --gc-raio-sm: 8px;
+  --gc-raio-md: 12px;
+  --gc-raio-lg: 16px;
+  --gc-raio-campo: var(--gc-raio-sm);
+  --gc-raio-botao: var(--gc-raio-sm);
+  --gc-raio-card: var(--gc-raio-md);
+  --gc-raio-modal: var(--gc-raio-lg);
+  --gc-raio-circular: 50%;
+}
