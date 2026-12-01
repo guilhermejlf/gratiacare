@@ -2,7 +2,7 @@
 
 - **Fase atual:** 2 — MOD-01 Plataforma SaaS e Organizações (em andamento)
 - **Branch base:** main
-- **Tarefa em execução:** nenhuma
+- **Tarefa em execução:** T-02-01 (branch `tarefa/T-02-01`)
 - **Progresso da fase:** planejada e aprovada em 2026-12-01; 11 tarefas (T-02-01 a T-02-11) criadas, todas `a_fazer`.
 
 ## Bloqueios
