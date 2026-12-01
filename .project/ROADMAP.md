@@ -14,7 +14,7 @@
 
 ## Fase 2 — MOD-01: Plataforma SaaS e Organizações
 
-- **Status:** a_fazer
+- **Status:** em_andamento
 - **Objetivo:** implementar ORG-001 a ORG-034: organizações, unidades, contatos, planos, features, assinaturas, trial, limites de uso, histórico; gateway de pagamento por interface (webhook autenticado com provedor simulado).
 - **Critérios de sucesso:**
   - Cadastro público e administrativo de organização cria a primeira unidade e dispara convite ao responsável.
@@ -22,7 +22,7 @@
   - Webhook autenticado registra eventos sem duplicar processamento.
   - Suspensão/cancelamento não exclui dados.
   - Cenários Gherkin da fase aprovados e passando.
-- **Tarefas:** a definir no `/planejar-fase 2`
+- **Tarefas:** T-02-01 a T-02-11 (planejadas e aprovadas em 2026-12-01)
 
 ## Fase 3 — MOD-02: Usuários e Permissões
 

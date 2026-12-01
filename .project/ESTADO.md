@@ -1,9 +1,9 @@
 # ESTADO
 
-- **Fase atual:** 1 (concluída); próxima: Fase 2 (a planejar)
+- **Fase atual:** 2 — MOD-01 Plataforma SaaS e Organizações (em andamento)
 - **Branch base:** main
 - **Tarefa em execução:** nenhuma
-- **Progresso da fase:** todas as tarefas da Fase 1 concluídas (T-01-01 a T-01-08).
+- **Progresso da fase:** planejada e aprovada em 2026-12-01; 11 tarefas (T-02-01 a T-02-11) criadas, todas `a_fazer`.
 
 ## Bloqueios
 
@@ -26,3 +26,4 @@
 | 2026-12-01 | T-01-08 concluída e mesclada: tokens, tipografia Manrope/Inter, preset PrimeVue e estilos globais no frontend |
 | 2026-12-01 | T-01-07 concluída e mesclada: QA.md validado (todos os comandos verdes) + base de isolamento de tenant (`ModeloTenant`, contexto por `ContextVar`) |
 | 2026-12-01 | **Fase 1 concluída** — critérios de sucesso verificados; `CELERY_BROKER_URL` obsoleto removido do `.env.example` |
+| 2026-12-01 | Fase 2 planejada e aprovada: 5 `.feature` (cadastro, unidades, planos/limites, pagamentos/assinatura, tela pública) + 11 tarefas (T-02-01 a T-02-11) |
