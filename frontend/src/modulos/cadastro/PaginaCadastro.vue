@@ -546,7 +546,7 @@ async function confirmar() {
 .cartao-cadastro {
   display: grid;
   gap: var(--gc-espacamento-lg);
-  width: min(28rem, 100%);
+  width: min(39rem, 100%);
   padding: calc(var(--gc-espacamento-2xl) + var(--gc-espacamento-sm));
   background: var(--gc-superficie);
   border: 1px solid var(--gc-borda);
