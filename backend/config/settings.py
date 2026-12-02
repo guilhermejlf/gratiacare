@@ -32,6 +32,9 @@ CELERY_RESULT_BACKEND = REDIS_URL
 CORS_ALLOWED_ORIGINS = ambiente.list("CORS_ALLOWED_ORIGINS", default=[])
 
 INSTALLED_APPS = [
+    # Antes do admin: o modelo de usuário é registrado no ready(), que
+    # precisa rodar antes do autodiscover do admin (get_user_model).
+    "apps.usuarios.apps.UsuariosConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -39,10 +42,20 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "rest_framework.authtoken",
     "corsheaders",
     "apps.comum.apps.ComumConfig",
     "apps.organizacoes",
 ]
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+    ],
+}
+
+# Modelo de usuário customizado: e-mail é o identificador de login.
+AUTH_USER_MODEL = "usuarios.Usuario"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
