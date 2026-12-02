@@ -42,6 +42,23 @@ def mudar_estado(*, assinatura: Assinatura, novo_estado: str, manual: bool = Fal
 
 
 @transaction.atomic
+def suspender_assinatura(*, assinatura: Assinatura) -> Assinatura:
+    """Suspende por inadimplência registrando histórico, sem excluir dados (ORG-029)."""
+    return mudar_estado(assinatura=assinatura, novo_estado=Assinatura.Estado.SUSPENSA)
+
+
+@transaction.atomic
+def cancelar_assinatura(*, assinatura: Assinatura) -> Assinatura:
+    """Cancela com histórico preservando organização, unidades e registros (ORG-029)."""
+    return mudar_estado(assinatura=assinatura, novo_estado=Assinatura.Estado.CANCELADA)
+
+
+def politica_acesso_vigente(*, assinatura: Assinatura) -> str:
+    """Expõe a política de restrição configurada para o estado atual (ORG-030)."""
+    return assinatura.politica_acesso()
+
+
+@transaction.atomic
 def confirmar_assinatura(*, assinatura: Assinatura) -> Assinatura:
     """Ponto de integração para confirmação comercial/pagamento (ORG-022)."""
     atual = Assinatura.objects.select_for_update().get(
@@ -71,9 +88,7 @@ def alterar_plano(*, assinatura: Assinatura, plano: Plano) -> Assinatura:
 
 
 def acesso_permitido(*, assinatura: Assinatura) -> bool:
-    """Política comercial de acesso sem apagar dados do tenant."""
-    if assinatura.estado == Assinatura.Estado.CANCELADA:
+    """Política comercial de acesso sem apagar dados do tenant (ORG-030)."""
+    if assinatura.estado == Assinatura.Estado.TESTE and not assinatura.em_periodo_teste():
         return False
-    if assinatura.estado == Assinatura.Estado.SUSPENSA:
-        return not assinatura.plano.bloquear_acesso_suspensa
-    return assinatura.estado != Assinatura.Estado.TESTE or assinatura.em_periodo_teste()
+    return assinatura.politica_acesso() != Plano.PoliticaAcesso.BLOQUEIO_TOTAL
