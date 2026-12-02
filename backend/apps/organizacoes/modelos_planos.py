@@ -26,6 +26,16 @@ def retrato(instancia):
     )
 
 
+def restricoes_acesso_padrao() -> dict:
+    """Política de restrição por estado quando o plano não customiza (ORG-030)."""
+    return {
+        "teste": "acesso_normal",
+        "ativa": "acesso_normal",
+        "suspensa": "bloqueio_total",
+        "cancelada": "bloqueio_total",
+    }
+
+
 def registrar_historico(assinatura, tipo, anterior, novo):
     HistoricoAssinatura.objects.create(
         organizacao_id=assinatura.organizacao_id,
@@ -102,15 +112,30 @@ class Plano(models.Model):
         BLOQUEAR = "bloquear", "Bloquear"
         ALERTAR = "alertar", "Alertar"
 
+    class PoliticaAcesso(models.TextChoices):
+        ACESSO_NORMAL = "acesso_normal", "Acesso normal"
+        SOMENTE_LEITURA = "somente_leitura", "Somente leitura"
+        BLOQUEIO_TOTAL = "bloqueio_total", "Bloqueio total"
+
     politica_limite = models.CharField(
         max_length=10, choices=PoliticaLimite.choices, default=PoliticaLimite.BLOQUEAR
     )
     dias_teste = models.PositiveIntegerField(default=0, verbose_name="dias de teste gratuito")
     ativacao_automatica = models.BooleanField(default=True)
     bloquear_acesso_suspensa = models.BooleanField(default=True)
+    restricoes_acesso = models.JSONField(
+        default=restricoes_acesso_padrao,
+        verbose_name="restrições de acesso por estado",
+        help_text=(
+            "Mapa estado da assinatura -> política de restrição "
+            "(acesso_normal, somente_leitura, bloqueio_total) consumida pela "
+            "camada de acesso (ORG-030)."
+        ),
+    )
 
     @transaction.atomic
     def save(self, *args, **kwargs):
+        self._validar_restricoes_acesso()
         anterior = type(self).objects.select_for_update().filter(pk=self.pk).first()
         super().save(*args, **kwargs)
         self.refresh_from_db()
@@ -149,6 +174,18 @@ class Plano(models.Model):
         """Informa se a quantidade respeita o limite configurado."""
         limite = self.limite(nome_limite)
         return limite is None or quantidade <= limite
+
+    def _validar_restricoes_acesso(self) -> None:
+        """Garante que a configuração só use estados e políticas conhecidos."""
+        if not isinstance(self.restricoes_acesso, dict):
+            raise ValidationError({"restricoes_acesso": "Deve ser um mapa estado -> política."})
+        estados = set(Assinatura.Estado.values)
+        politicas = set(self.PoliticaAcesso.values)
+        for estado, politica in self.restricoes_acesso.items():
+            if estado not in estados:
+                raise ValidationError({"restricoes_acesso": f"Estado desconhecido: {estado}."})
+            if politica not in politicas:
+                raise ValidationError({"restricoes_acesso": f"Política desconhecida: {politica}."})
 
     def preco_mensal(self, quantidade_unidades: int = 1) -> Decimal:
         """Mensalidade híbrida: base + adicional por unidade extra (ORG-015)."""
@@ -297,6 +334,19 @@ class Assinatura(ModeloTenant):
         if not self.fim_teste:
             return False
         return (referencia or timezone.localdate()) < self.fim_teste
+
+    def politica_acesso(self) -> str:
+        """Política de restrição vigente para o estado atual (ORG-030).
+
+        A configuração vem de ``plano.restricoes_acesso``; em suspensão, o
+        interruptor ``bloquear_acesso_suspensa`` desligado libera acesso
+        normal independentemente do mapa.
+        """
+        if self.estado == self.Estado.SUSPENSA and not self.plano.bloquear_acesso_suspensa:
+            return str(Plano.PoliticaAcesso.ACESSO_NORMAL)
+        padrao = restricoes_acesso_padrao()
+        restricoes = self.plano.restricoes_acesso or {}
+        return restricoes.get(self.estado, padrao[self.estado])
 
     def uso_unidades(self) -> int:
         """Quantidade de unidades já registradas pela organização."""
