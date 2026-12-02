@@ -1,19 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import PaginaLogin from './modulos/autenticacao/PaginaLogin.vue'
 import { servicoAuth } from './modulos/autenticacao/servicoAuth'
+import PaginaCadastro from './modulos/cadastro/PaginaCadastro.vue'
 import PaginaInicial from './modulos/inicio/PaginaInicial.vue'
-
-// Tela pública de cadastro: a página completa é entregue na T-02-10;
-// aqui a rota já existe e o link navega.
-const PaginaCadastro = {
-  name: 'PaginaCadastro',
-  template: `
-    <main>
-      <h1>Cadastro de organização</h1>
-      <p>A tela pública de cadastro de organização será publicada nesta rota.</p>
-    </main>
-  `,
-}
 
 const rotas = [
   {
