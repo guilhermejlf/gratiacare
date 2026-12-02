@@ -10,6 +10,7 @@ import PrimeVue from 'primevue/config'
 import { createApp } from 'vue'
 import App from './App.vue'
 import { armazem } from './armazem'
+import { roteador } from './roteador'
 import temaGratiaCare from './styles/primevue-theme'
 import './styles/tokens.css'
 import './styles/typography.css'
@@ -18,6 +19,7 @@ import './styles/global.css'
 const aplicacao = createApp(App)
 
 aplicacao.use(armazem)
+aplicacao.use(roteador)
 aplicacao.use(PrimeVue, {
   theme: {
     preset: temaGratiaCare,
