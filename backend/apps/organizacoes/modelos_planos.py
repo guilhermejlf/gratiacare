@@ -10,6 +10,7 @@ from django.db import models, transaction
 from django.utils import timezone
 
 from apps.comum.modelos import ModeloTenant
+from apps.organizacoes.modelos_uso import RegistroUso  # noqa: F401
 
 
 def retrato(instancia):
@@ -95,6 +96,14 @@ class Plano(models.Model):
     )
     limite_usuarios = models.PositiveIntegerField(
         null=True, blank=True, verbose_name="limite de usuários"
+    )
+
+    class PoliticaLimite(models.TextChoices):
+        BLOQUEAR = "bloquear", "Bloquear"
+        ALERTAR = "alertar", "Alertar"
+
+    politica_limite = models.CharField(
+        max_length=10, choices=PoliticaLimite.choices, default=PoliticaLimite.BLOQUEAR
     )
     dias_teste = models.PositiveIntegerField(default=0, verbose_name="dias de teste gratuito")
     ativacao_automatica = models.BooleanField(default=True)
@@ -297,15 +306,15 @@ class Assinatura(ModeloTenant):
 
     def permite_nova_unidade(self) -> bool:
         """Verifica o limite de unidades do plano contra o uso atual."""
-        return self.plano.quantidade_permitida("limite_unidades", self.uso_unidades() + 1)
+        return self.plano.politica_limite == Plano.PoliticaLimite.ALERTAR or (
+            self.plano.quantidade_permitida("limite_unidades", self.uso_unidades() + 1)
+        )
 
     def incluir_unidade(self, nome: str):
         """Cria unidade respeitando o limite configurado no plano."""
-        if not self.permite_nova_unidade():
-            raise ValidationError({"unidades": "Limite de unidades do plano atingido."})
-        from apps.organizacoes.modelos import Unidade
+        from apps.organizacoes.servicos import cadastrar_unidade
 
-        return Unidade.objects.create(organizacao=self.organizacao, nome=nome)
+        return cadastrar_unidade(organizacao=self.organizacao, nome=nome)
 
 
 class HistoricoAssinatura(ModeloTenant):

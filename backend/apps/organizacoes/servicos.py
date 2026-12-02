@@ -69,6 +69,9 @@ def cadastrar_unidade(*, organizacao: Organizacao, nome: str) -> Unidade:
         raise ValidationError({"organizacao": "Organização inativa não cadastra unidades."})
     unidade = Unidade(organizacao=organizacao, nome=nome)
     unidade.full_clean()
+    from apps.organizacoes.servicos_limites import verificar_inclusao
+
+    verificar_inclusao(organizacao=organizacao, recurso="unidade")
     unidade.save()
     return unidade
 
