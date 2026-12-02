@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" role="img" aria-label="GratiaCare">
+<g transform="translate(8 42) scale(1.05)">
+<path d="M50 88 L17 57 C-1 38 9 12 29 12 C39 12 46 18 50 26 C54 18 61 12 71 12 C91 12 101 38 83 57 Z" fill="none" stroke="#24364B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 34 H56 V44 H66 V56 H56 V66 H44 V56 H34 V44 H44 Z" fill="#24364B"/>
+</g>
+<text x="145" y="132" font-family="Manrope, Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-3" fill="#24364B">Gratia<tspan fill="#24364B">Care</tspan></text>
+</svg>

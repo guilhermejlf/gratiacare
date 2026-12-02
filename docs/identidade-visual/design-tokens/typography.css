@@ -1,0 +1,12 @@
+/* Exemplo de aplicação global. Ajuste aos tokens e à versão do PrimeVue usada no projeto. */
+:root {
+  font-family: var(--gc-font-body);
+  color: var(--gc-text);
+  background: var(--gc-bg);
+}
+h1, h2, h3, h4, .page-title, .section-title {
+  font-family: var(--gc-font-heading);
+}
+body, input, textarea, select, button {
+  font-family: var(--gc-font-body);
+}

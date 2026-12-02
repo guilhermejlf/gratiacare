@@ -1,0 +1,50 @@
+/* GratiaCare Design Tokens — v1.1 */
+:root {
+  /* Brand */
+  --gc-brand-navy: #10264B;
+  --gc-brand-teal: #008C9A;
+  --gc-brand-cyan: #43C3D1;
+  --gc-brand-teal-soft: #E6F7F9;
+  --gc-brand-blue-secondary: #24466D;
+
+  /* Neutrals */
+  --gc-bg: #F3F7FA;
+  --gc-surface: #FFFFFF;
+  --gc-border: #DCE5ED;
+  --gc-text: #24364B;
+  --gc-text-muted: #64748B;
+  --gc-disabled: #A8B4C2;
+
+  /* Feedback */
+  --gc-success: #16A36A;
+  --gc-warning: #E9A23B;
+  --gc-danger: #D94B4B;
+  --gc-info: #2785C7;
+
+  /* Typography */
+  --gc-font-heading: "Manrope", Arial, sans-serif;
+  --gc-font-body: "Inter", Arial, sans-serif;
+
+  /* Type scale */
+  --gc-text-xs: 12px;
+  --gc-text-sm: 14px;
+  --gc-text-md: 16px;
+  --gc-heading-sm: 18px;
+  --gc-heading-md: 24px;
+  --gc-heading-lg: 32px;
+
+  /* Spacing: 4px base */
+  --gc-space-1: 4px;
+  --gc-space-2: 8px;
+  --gc-space-3: 12px;
+  --gc-space-4: 16px;
+  --gc-space-6: 24px;
+  --gc-space-8: 32px;
+  --gc-space-12: 48px;
+  --gc-space-16: 64px;
+
+  /* Radius */
+  --gc-radius-control: 8px;
+  --gc-radius-card: 12px;
+  --gc-radius-modal: 16px;
+}
