@@ -1,64 +1,36 @@
 import Aura from '@primeuix/themes/aura'
 import { flushPromises, mount } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
-import { describe, expect, it } from 'vitest'
+import { createMemoryHistory } from 'vue-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../src/App.vue'
+import { servicoAuth } from '../src/modulos/autenticacao/servicoAuth'
+import { criarRoteador } from '../src/roteador'
 
-function montarComponente() {
-  return mount(App, {
-    global: {
-      plugins: [
-        [
-          PrimeVue,
-          {
-            theme: {
-              preset: Aura,
-            },
-          },
-        ],
-      ],
-    },
-  })
-}
+beforeEach(() => {
+  globalThis.sessionStorage.clear()
+  servicoAuth.limparSessao()
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('sem rede')))
+})
 
-describe('componente inicial', () => {
-  it('renderiza o conteúdo inicial em português', () => {
-    const componente = montarComponente()
+afterEach(() => {
+  servicoAuth.limparSessao()
+  globalThis.sessionStorage.clear()
+  vi.unstubAllGlobals()
+})
 
-    expect(componente.get('h1').text()).toBe('GratiaCare')
-    expect(componente.text()).toContain('Esqueleto do frontend em Vue 3')
-  })
-
-  it('mantém o botão desabilitado quando o nome está vazio', () => {
-    const componente = montarComponente()
-
-    expect(componente.get('button').element.disabled).toBe(true)
-  })
-
-  it('mantém o botão desabilitado com nome abaixo do mínimo', async () => {
-    const componente = montarComponente()
-
-    await componente.get('input').setValue('ab')
+describe('componente raiz', () => {
+  it('renderiza a rota atual via RouterView', async () => {
+    const roteador = criarRoteador(createMemoryHistory())
+    mount(App, {
+      global: {
+        plugins: [roteador, [PrimeVue, { theme: { preset: Aura } }]],
+      },
+    })
+    await roteador.push('/login')
+    await roteador.isReady()
     await flushPromises()
 
-    expect(componente.get('button').element.disabled).toBe(true)
-  })
-
-  it('habilita o botão quando o nome atinge o mínimo', async () => {
-    const componente = montarComponente()
-
-    await componente.get('input').setValue('abc')
-    await flushPromises()
-
-    expect(componente.get('button').element.disabled).toBe(false)
-  })
-
-  it('mantém o botão desabilitado quando o nome tem só espaços', async () => {
-    const componente = montarComponente()
-
-    await componente.get('input').setValue('   ')
-    await flushPromises()
-
-    expect(componente.get('button').element.disabled).toBe(true)
+    expect(roteador.currentRoute.value.name).toBe('login')
   })
 })
