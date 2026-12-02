@@ -78,6 +78,7 @@ services:
     restart: unless-stopped
     environment:
       VITE_API_URL: ${VITE_API_URL}
+      CHOKIDAR_USEPOLLING: "true"
     ports:
       - "${FRONTEND_PORT}:5173"
     volumes:

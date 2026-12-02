@@ -90,6 +90,39 @@ describe('tela de login — estrutura', () => {
     expect(componente.text()).toContain('Onde a tecnologia encontra o cuidado.')
   })
 
+  it('preserva a marca, os ícones e a ausência de funcionalidades sem suporte', async () => {
+    simularApi()
+    const componente = await montarLogin(novoRoteador('/login'))
+
+    expect(componente.get('img.simbolo').attributes('src')).toBe('/gratiacare-symbol-color.svg')
+    expect(componente.get('.wordmark').text()).toBe('GratiaCare')
+    expect(componente.findAll('.campo-entrada > svg.icone-campo')).toHaveLength(2)
+    expect(componente.findAll('.grafismo path').map((onda) => onda.attributes('fill'))).toEqual([
+      'var(--gc-teal-claro)',
+      'var(--gc-teal-claro)',
+    ])
+    expect(componente.findAll('.grafismo path').map((onda) => onda.attributes('opacity'))).toEqual([
+      '0.14',
+      '0.1',
+    ])
+    expect(componente.text()).not.toMatch(/Esqueceu sua senha|Lembrar/i)
+    expect(componente.find('input[type="checkbox"]').exists()).toBe(false)
+  })
+
+  it('alterna a visibilidade da senha pelo ícone com nome acessível', async () => {
+    simularApi()
+    const componente = await montarLogin(novoRoteador('/login'))
+    await componente.get('#campo-senha').setValue('senha-sintetica')
+
+    expect(componente.get('#campo-senha').attributes('type')).toBe('password')
+    await componente.get('button[aria-label="Mostrar senha"]').trigger('click')
+    expect(componente.get('#campo-senha').attributes('type')).toBe('text')
+    expect(componente.get('#campo-senha').element.value).toBe('senha-sintetica')
+    await componente.get('button[aria-label="Ocultar senha"]').trigger('click')
+    expect(componente.get('#campo-senha').attributes('type')).toBe('password')
+    expect(componente.get('#campo-senha').element.value).toBe('senha-sintetica')
+  })
+
   it('navega para /cadastro ao clicar no link de cadastro', async () => {
     simularApi()
     const roteador = novoRoteador('/login')
