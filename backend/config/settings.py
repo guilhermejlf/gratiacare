@@ -26,6 +26,13 @@ REDIS_URL = ambiente("REDIS_URL")
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
 
+CANAL_NOTIFICACAO = ambiente(
+    "CANAL_NOTIFICACAO", default="apps.comum.integracoes.notificacao.NotificacaoSimulada"
+)
+PROVEDOR_PAGAMENTO = ambiente(
+    "PROVEDOR_PAGAMENTO", default="apps.comum.integracoes.pagamento.PagamentoSimulado"
+)
+
 # Origens permitidas para CORS, lista separada por vírgula na variável
 # CORS_ALLOWED_ORIGINS (ex.: http://localhost:5173). Vazio por padrão:
 # nenhuma origem externa é autorizada sem configuração explícita.
