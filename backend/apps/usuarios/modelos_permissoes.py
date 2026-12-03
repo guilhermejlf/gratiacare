@@ -301,7 +301,20 @@ def permissoes_efetivas(vinculo: VinculoOrganizacao) -> set[str]:
 
 
 def usuario_pode(vinculo: VinculoOrganizacao, codigo: str) -> bool:
-    """Verificação de permissão no backend para um vínculo ativo."""
-    if vinculo.estado != VinculoOrganizacao.Estado.ATIVO:
+    """Compatibilidade da T-03-02 delegando ao motor central de autorização.
+
+    A assinatura atual do motor recebe usuário, organização, módulo e
+    operação; esta função preserva o uso por vínculo + código completo sem
+    duplicar a regra de resolução.
+    """
+    modulo, separador, operacao = codigo.partition(".")
+    if not separador:
         return False
-    return codigo in permissoes_efetivas(vinculo)
+    from apps.usuarios.autorizacao import usuario_pode as usuario_pode_no_contexto
+
+    return usuario_pode_no_contexto(
+        vinculo.usuario,
+        vinculo.organizacao,
+        modulo,
+        operacao,
+    )
