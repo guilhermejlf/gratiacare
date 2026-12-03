@@ -4,7 +4,6 @@
 - **Branch base:** main
 - **Tarefa em execução:** nenhuma
 - **Progresso da fase:** Fase 2 **concluída** em 2026-12-02 — 13 tarefas (T-02-01 a T-02-13), todos os critérios de sucesso do ROADMAP verificados.
-- **Progresso da fase:** 9 tarefas concluídas (T-02-01 a T-02-09); escopo ampliado em 2026-12-02: T-02-12 (auth mínimo backend) e T-02-13 (tela de login + router) adicionadas a pedido do usuário; restam T-02-12, T-02-13, T-02-10 (revisada) e T-02-11.
 
 ## Bloqueios
 
