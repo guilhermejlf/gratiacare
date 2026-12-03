@@ -14,7 +14,7 @@
 
 ## Fase 2 — MOD-01: Plataforma SaaS e Organizações
 
-- **Status:** em_andamento
+- **Status:** concluida
 - **Objetivo:** implementar ORG-001 a ORG-034: organizações, unidades, contatos, planos, features, assinaturas, trial, limites de uso, histórico; gateway de pagamento por interface (webhook autenticado com provedor simulado).
 - **Critérios de sucesso:**
   - Cadastro público e administrativo de organização cria a primeira unidade e dispara convite ao responsável.
