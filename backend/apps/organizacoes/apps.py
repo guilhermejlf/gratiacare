@@ -6,6 +6,3 @@ class OrganizacoesConfig(AppConfig):
     name = "apps.organizacoes"
     label = "organizacoes"
     verbose_name = "Organizações"
-
-    def ready(self) -> None:
-        from apps.organizacoes import modelos, modelos_pagamento, modelos_planos  # noqa: F401
