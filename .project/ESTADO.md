@@ -3,7 +3,7 @@
 - **Fase atual:** 3 — MOD-02 Usuários e Permissões (a planejar)
 - **Branch base:** main
 - **Tarefa em execução:** nenhuma
-- **Progresso da fase:** Fase 2 **concluída** em 2026-12-02 — 13 tarefas (T-02-01 a T-02-13), todos os critérios de sucesso do ROADMAP verificados.
+- **Progresso da fase:** planejada e aprovada em 2026-12-02; 9 tarefas (T-03-01 a T-03-09), todas `a_fazer`.
 
 ## Bloqueios
 
@@ -29,3 +29,4 @@
 | 2026-12-01 | Fase 2 planejada e aprovada: 5 `.feature` (cadastro, unidades, planos/limites, pagamentos/assinatura, tela pública) + 11 tarefas (T-02-01 a T-02-11) |
 | 2026-12-02 | Fase 2 expandida: T-02-12 (auth por token + Usuario customizado) e T-02-13 (tela de login + router + guarda) adicionadas a pedido do usuário; identidade visual v1.1 arquivada em `docs/identidade-visual/` com referências de tela |
 | 2026-12-02 | **Fase 2 concluída** — MOD-01 entregue: organizações, unidades, planos, assinaturas/trial, pagamentos/webhook, limites, suspensão sem exclusão, cadastro público (wizard 4 etapas) e login real. 252 testes backend + 42 frontend verdes. |
+| 2026-12-02 | Fase 3 planejada e aprovada: 4 `.feature` (usuários/vínculos, perfis/permissões, sessões/acessos, convite) + 9 tarefas (T-03-01 a T-03-09) |

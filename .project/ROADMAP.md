@@ -33,7 +33,7 @@
   - Perfis personalizados não contornam restrições obrigatórias.
   - Desativação preserva autoria; remoção de vínculo preserva outros vínculos.
   - Usuário alterna contexto entre organizações.
-- **Tarefas:** a definir no `/planejar-fase 3`
+- **Tarefas:** T-03-01 a T-03-09 (planejadas e aprovadas em 2026-12-02)
 
 ## Fase 4 — MOD-03: Profissionais
 
