@@ -43,9 +43,16 @@ pytestmark = pytest.mark.django_db
 @pytest.fixture(scope="module", autouse=True)
 def tabelas_dos_models_de_teste(django_db_setup, django_db_blocker):
     with django_db_blocker.unblock():
+        # Com `models.py` no app `comum`, o migrate sincroniza os models sem
+        # migração registrados no app (inclusive os de teste, importados na
+        # coleta). A criação manual só é necessária quando a tabela ainda
+        # não existe — a verificação também torna `--reuse-db` hermético.
+        existentes = connection.introspection.table_names()
         with connection.schema_editor() as editor:
-            editor.create_model(OrganizacaoExemplo)
-            editor.create_model(RegistroTenantExemplo)
+            if OrganizacaoExemplo._meta.db_table not in existentes:
+                editor.create_model(OrganizacaoExemplo)
+            if RegistroTenantExemplo._meta.db_table not in existentes:
+                editor.create_model(RegistroTenantExemplo)
 
 
 @pytest.fixture(autouse=True)
