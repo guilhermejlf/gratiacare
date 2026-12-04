@@ -2,7 +2,7 @@
 
 - **Fase atual:** 3 — MOD-02 Usuários e Permissões (a planejar)
 - **Branch base:** main
-- **Tarefa em execução:** nenhuma
+- **Tarefa em execução:** T-03-05 (branch `tarefa/T-03-05`)
 - **Progresso da fase:** planejada e aprovada em 2026-12-02; 9 tarefas (T-03-01 a T-03-09), todas `a_fazer`.
 
 ## Bloqueios
