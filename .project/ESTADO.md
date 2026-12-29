@@ -1,9 +1,9 @@
 # ESTADO
 
-- **Fase atual:** 3 — MOD-02 Usuários e Permissões (a planejar)
+- **Fase atual:** 4 — MOD-03 Profissionais (a planejar)
 - **Branch base:** main
-- **Tarefa em execução:** T-03-05 (branch `tarefa/T-03-05`)
-- **Progresso da fase:** planejada e aprovada em 2026-12-02; 9 tarefas (T-03-01 a T-03-09), todas `a_fazer`.
+- **Tarefa em execução:** nenhuma
+- **Progresso da fase:** Fase 3 concluída em 2026-12-29; próxima: planejar Fase 4.
 
 ## Bloqueios
 
@@ -30,3 +30,4 @@
 | 2026-12-02 | Fase 2 expandida: T-02-12 (auth por token + Usuario customizado) e T-02-13 (tela de login + router + guarda) adicionadas a pedido do usuário; identidade visual v1.1 arquivada em `docs/identidade-visual/` com referências de tela |
 | 2026-12-02 | **Fase 2 concluída** — MOD-01 entregue: organizações, unidades, planos, assinaturas/trial, pagamentos/webhook, limites, suspensão sem exclusão, cadastro público (wizard 4 etapas) e login real. 252 testes backend + 42 frontend verdes. |
 | 2026-12-02 | Fase 3 planejada e aprovada: 4 `.feature` (usuários/vínculos, perfis/permissões, sessões/acessos, convite) + 9 tarefas (T-03-01 a T-03-09) |
+| 2026-12-29 | **Fase 3 concluida** - MOD-02 entregue: vinculos org/unidade, 6 perfis predefinidos + personalizados, motor de autorizacao com restricoes incontornaveis, API administrativa, aceite de convite, contexto de trabalho integrado ao tenant, sessoes/logs, frontend aceite + seletor de contexto. 405 testes backend + 66 frontend verdes. Pendente para fases seguintes: telas administrativas completas de usuarios/perfis, recuperacao de senha, multiplos tokens por usuario (limitacao DRF), ressalva QA T-03-05 sobre reativacao de vinculo por convites futuros. |

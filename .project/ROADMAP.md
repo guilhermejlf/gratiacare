@@ -26,7 +26,7 @@
 
 ## Fase 3 — MOD-02: Usuários e Permissões
 
-- **Status:** a_fazer
+- **Status:** concluida (2026-12-29)
 - **Objetivo:** implementar USR-001 a USR-031: usuários, memberships por organização/unidade, perfis predefinidos e personalizados, permissões granulares, sessões e logs de acesso, alternância de contexto.
 - **Critérios de sucesso:**
   - Permissão negada no backend mesmo com frontend "liberado" (teste prova).
