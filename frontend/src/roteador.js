@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import PaginaAceiteConvite from './modulos/autenticacao/PaginaAceiteConvite.vue'
 import PaginaLogin from './modulos/autenticacao/PaginaLogin.vue'
 import { servicoAuth } from './modulos/autenticacao/servicoAuth'
 import PaginaCadastro from './modulos/cadastro/PaginaCadastro.vue'
@@ -15,6 +16,12 @@ const rotas = [
     path: '/cadastro',
     name: 'cadastro',
     component: PaginaCadastro,
+    meta: { publica: true },
+  },
+  {
+    path: '/convite/:token',
+    name: 'aceite-convite',
+    component: PaginaAceiteConvite,
     meta: { publica: true },
   },
   {

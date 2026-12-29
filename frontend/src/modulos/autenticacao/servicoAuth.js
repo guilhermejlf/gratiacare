@@ -36,6 +36,15 @@ export class ErroConexao extends Error {
   }
 }
 
+/** Erro funcional ao consultar ou selecionar o contexto de trabalho. */
+export class ErroContexto extends Error {
+  constructor(mensagem, status) {
+    super(mensagem)
+    this.name = 'ErroContexto'
+    this.status = status
+  }
+}
+
 function definirToken(token) {
   tokenAtual = token
   sessaoConfirmada = false
@@ -65,7 +74,7 @@ function obterToken() {
 /** Cabeçalhos autenticados para chamadas futuras da API. */
 function cabecalhosAuth(extras = {}) {
   return {
-    Authorization: `Token ${tokenAtual}`,
+    Authorization: `Token ${carregarDoStorage()}`,
     ...extras,
   }
 }
@@ -149,6 +158,75 @@ async function sair() {
   limparSessao()
 }
 
+async function lerJson(resposta) {
+  try {
+    return await resposta.json()
+  } catch {
+    return null
+  }
+}
+
+function mensagemErroApi(corpo, fallback) {
+  if (typeof corpo?.detalhe === 'string' && corpo.detalhe !== '') {
+    return corpo.detalhe
+  }
+  if (typeof corpo?.detail === 'string' && corpo.detail !== '') {
+    return corpo.detail
+  }
+  const mensagens = Object.values(corpo ?? {}).flatMap((valor) =>
+    Array.isArray(valor) ? valor : [String(valor)],
+  )
+  return mensagens.length > 0 ? mensagens.join(' ') : fallback
+}
+
+async function requisicaoContexto(caminho, opcoes = {}) {
+  let resposta
+  try {
+    resposta = await globalThis.fetch(`${urlBaseApi}${caminho}`, {
+      ...opcoes,
+      headers: cabecalhosAuth(opcoes.headers),
+    })
+  } catch {
+    throw new ErroConexao()
+  }
+
+  const corpo = await lerJson(resposta)
+  if (resposta.ok) {
+    return corpo
+  }
+  if (resposta.status === 401) {
+    limparSessao()
+  }
+  throw new ErroContexto(
+    mensagemErroApi(corpo, 'Não foi possível processar o contexto de trabalho.'),
+    resposta.status,
+  )
+}
+
+/**
+ * Lista organizações e unidades autorizadas, além do contexto ativo persistido.
+ * Contrato real: GET /api/auth/contexto/.
+ */
+async function listarContexto() {
+  return requisicaoContexto('/auth/contexto/')
+}
+
+/**
+ * Seleciona a organização e, opcionalmente, a unidade ativas da sessão.
+ * Contrato real: POST /api/auth/contexto/ {organizacao_id, unidade_id?}.
+ */
+async function selecionarContexto(organizacaoId, unidadeId = null) {
+  const corpo = { organizacao_id: organizacaoId }
+  if (unidadeId !== null && unidadeId !== undefined) {
+    corpo.unidade_id = unidadeId
+  }
+  return requisicaoContexto('/auth/contexto/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(corpo),
+  })
+}
+
 export const servicoAuth = {
   entrar,
   sair,
@@ -157,4 +235,6 @@ export const servicoAuth = {
   sessaoValida,
   cabecalhosAuth,
   limparSessao,
+  listarContexto,
+  selecionarContexto,
 }
