@@ -83,6 +83,9 @@ def resolver_organizacao_requisicao(requisicao: Any) -> Organizacao | None:
         else:
             organizacao = _organizacao_de_vinculo_unico(requisicao.user)
 
+    if organizacao is not None and organizacao.estado != Organizacao.Estado.ATIVA:
+        organizacao = None
+
     cache["organizacao"] = organizacao
     return organizacao
 
@@ -139,6 +142,8 @@ def usuario_pode(
         return False
     organizacao_resolvida = _buscar_por_id(Organizacao, organizacao)
     if organizacao_resolvida is None or not modulo or not operacao:
+        return False
+    if organizacao_resolvida.estado != Organizacao.Estado.ATIVA:
         return False
 
     vinculo = _obter_vinculo(usuario, organizacao_resolvida)
