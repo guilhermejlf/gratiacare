@@ -16,6 +16,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.usuarios.autorizacao import PermissaoModulo, resolver_organizacao_requisicao
+from apps.usuarios.modelos_sessoes import encerrar_sessoes_ativas_usuario
 from apps.usuarios.modelos_vinculos import VinculoOrganizacao
 from apps.usuarios.serializers_admin import (
     CadastroUsuarioAdminSerializer,
@@ -84,6 +85,7 @@ class AdminUsuariosView(APIView):
             if vinculo.estado == VinculoOrganizacao.Estado.ATIVO:
                 vinculo.estado = VinculoOrganizacao.Estado.INATIVO
                 vinculo.save(update_fields=["estado", "atualizado_em"])
+            encerrar_sessoes_ativas_usuario(usuario, request=request)
         return Response({"usuario_id": usuario.pk, "ativo": usuario.is_active})
 
 
