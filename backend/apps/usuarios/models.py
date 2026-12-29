@@ -13,6 +13,7 @@ from apps.usuarios.modelos_permissoes import (
     Permissao,
     PermissaoIndividual,
 )
+from apps.usuarios.modelos_sessoes import RegistroAcesso, SessaoUsuario
 from apps.usuarios.modelos_vinculos import VinculoOrganizacao, VinculoUnidade
 
 __all__ = [
@@ -20,6 +21,8 @@ __all__ = [
     "PerfilPermissao",
     "Permissao",
     "PermissaoIndividual",
+    "RegistroAcesso",
+    "SessaoUsuario",
     "Usuario",
     "VinculoOrganizacao",
     "VinculoUnidade",
